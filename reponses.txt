@@ -1,5 +1,5 @@
 Réponses ouvertes - Atelier S17 (structures de données objet)
-Prénom NOM :
+Prénom NOM : Fardin Bhuiyan
 
 ================================================================
 Exercice 1 - Diagnostic du set
@@ -10,7 +10,18 @@ Exercice 1 - Diagnostic du set
   un seul et même livre ?
 - Quelles méthodes de Livre sont en jeu ? Bug ou décision de conception ?
 
-[votre réponse ici]
+Livres ajoutés au catalogue : 4
+Livres distincts (set)      : 3
+Titres conservés :
+  - 1984
+  - Fahrenheit 451
+  - Le Meilleur des mondes
+
+4 livres ont été ajoutés et 3 ont été gardé par l'ensemble. le livre 1984 (édition collector) à disparu.
+Un set est un ensemble, et un ensemble n'a pas de doublons. Cette règle est appliqué sur les dicts et sur les set à l'aide de l'hashage.
+Si un objet à le meme Hash, le set le considère comme la même entité. Le hash d'un livre est basé sur son isbn et non sur son titre et cette decision de conception
+à été implémenté à l'aide de la méthode __hash__ en accord avec le __eq__.
+
 
 
 ================================================================
@@ -19,7 +30,8 @@ Exercice 3 - reverse vs négation
 - Pourquoi reverse=True ne convient-il pas ici ?
 - Comment la négation du critère « année » résout-elle le problème ?
 
-[votre réponse ici]
+Reverse=True inverse toute la liste, ça ne n'inverse pas qu'on fonction de l'auteur.
+La négation -livre.annee n'inverse que le critère annee à auteur égal.
 
 
 ================================================================
@@ -30,4 +42,7 @@ Exercice 5 - Dédoublonnage
 - Quelles méthodes de Livre rendent cela possible ?
 - Que se passerait-il si Livre ne les définissait pas ?
 
-[votre réponse ici]
+Parce que deux Livre de même ISBN sont vus comme un seul. Cela est possible par la présence de la fonction __eq__ et __hash__.
+Sans leur présence, deux livre sont égaux s'il ont la même adresse mémoire. donc le dict ou le set considèrerai les doublons comme deux entité différentes.
+ 
+
