@@ -11,7 +11,9 @@ Exercice 1 - Diagnostic du set
 - Quelles méthodes de Livre sont en jeu ? Bug ou décision de conception ?
 
 [votre réponse ici]
-
+1. 4 livres ont ete ajoute ,l'ensemble en garde 3
+2. parce que "set" agis cree un ensemble qui ne contien pas de doublons 
+3. les methodes __eq__ et __hash__ surement une decison de conception
 
 ================================================================
 Exercice 3 - reverse vs négation
@@ -19,8 +21,8 @@ Exercice 3 - reverse vs négation
 - Pourquoi reverse=True ne convient-il pas ici ?
 - Comment la négation du critère « année » résout-elle le problème ?
 
-[votre réponse ici]
-
+1. parce qu'on a deux criteres different avec des directions opposés
+2. elle resout le probleme car elle inverserait ce seul critère
 
 ================================================================
 Exercice 5 - Dédoublonnage
@@ -30,4 +32,6 @@ Exercice 5 - Dédoublonnage
 - Quelles méthodes de Livre rendent cela possible ?
 - Que se passerait-il si Livre ne les définissait pas ?
 
-[votre réponse ici]
+1. l'isbn est l'identifiant du livre c'est le seul attribut qui rend un livre unique
+2. les methodes __eq__ et __hash__ 
+3. on devrait plus comparer les isbn mais les identités memoires

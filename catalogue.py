@@ -30,7 +30,7 @@ def trier_par_titre(livres):
     Returns:
         list: Une nouvelle liste triée (l'originale reste intacte).
     """
-    raise NotImplementedError("À compléter (voir énoncé TP, exercice 2).")
+    return  sorted(livres, key=lambda livre: livre.titre)
 
 
 def trier_par_auteur_puis_titre(livres):
@@ -42,7 +42,7 @@ def trier_par_auteur_puis_titre(livres):
     Returns:
         list: Une nouvelle liste triée.
     """
-    raise NotImplementedError("À compléter (voir énoncé TP, exercice 2).")
+    return sorted(livres, key=lambda livre: (livre.auteur, livre.titre))
 
 
 def trier_par_annee(livres, recents_dabord=False):
@@ -55,19 +55,19 @@ def trier_par_annee(livres, recents_dabord=False):
     Returns:
         list: Une nouvelle liste triée.
     """
-    raise NotImplementedError("À compléter (voir énoncé TP, exercice 2).")
+    return sorted(livres, key=lambda livre: livre.annee, reverse = recents_dabord)
 
 
 def trier_par_auteur_puis_annee_recente(livres):
     """Trie par auteur croissant, puis par année décroissante.
 
     Args:
-        livres (list): Liste de Livre à trier.
+        livres (list): Liste de Livre à trier.s
 
     Returns:
         list: Une nouvelle liste triée.
     """
-    raise NotImplementedError("À compléter (voir énoncé TP, exercice 3).")
+    return sorted(livres, key=lambda livre: (livre.auteur, -livre.annee))
 
 
 # ──────────────────────────────────────────────────────────────────────
@@ -84,7 +84,7 @@ def rechercher_par_auteur(livres, auteur):
     Returns:
         list: Les Livre correspondants (liste éventuellement vide).
     """
-    raise NotImplementedError("À compléter (voir énoncé TP, exercice 4).")
+    return [livre for livre in livres if livre.auteur == auteur]
 
 
 def rechercher_par_isbn(livres, isbn):
@@ -97,7 +97,7 @@ def rechercher_par_isbn(livres, isbn):
     Returns:
         Livre: Le livre correspondant, ou None s'il est absent.
     """
-    raise NotImplementedError("À compléter (voir énoncé TP, exercice 4).")
+    return next ( (livre for livre in livres if livre.isbn == isbn ), None)
 
 
 # ──────────────────────────────────────────────────────────────────────
@@ -113,7 +113,8 @@ def compter_distincts(livres):
     Returns:
         int: Nombre de livres distincts.
     """
-    raise NotImplementedError("À compléter (voir énoncé TP, exercice 5).")
+    distincts = set (livre.isbn for livre in livres)
+    return len(distincts)
 
 
 def dedoublonner(livres):
@@ -125,7 +126,7 @@ def dedoublonner(livres):
     Returns:
         list: Liste sans doublon, ordre de première apparition préservé.
     """
-    raise NotImplementedError("À compléter (voir énoncé TP, exercice 5).")
+    return list(dict.fromkeys(livres))
 
 
 # ──────────────────────────────────────────────────────────────────────
@@ -141,7 +142,7 @@ def indexer_par_isbn(livres):
     Returns:
         dict: Dictionnaire {isbn (str): livre (Livre)}.
     """
-    raise NotImplementedError("À compléter (voir énoncé TP, exercice 6).")
+    return {livre.isbn: livre for livre in livres}
 
 
 def regrouper_par_auteur(livres):
@@ -153,9 +154,13 @@ def regrouper_par_auteur(livres):
     Returns:
         dict: Dictionnaire {auteur (str): [Livre, ...]}.
     """
-    raise NotImplementedError("À compléter (voir énoncé TP, exercice 6).")
+    aut = {}
+    for livre in livres:
+        aut.setdefault(livre.auteur, []).append(livre)
+    return aut
 
 
 if __name__ == "__main__":
     print("Squelette non implémenté : complétez les fonctions, "
           "puis lancez la suite de tests.")
+    

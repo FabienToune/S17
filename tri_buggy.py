@@ -33,6 +33,7 @@ if __name__ == "__main__":
                       "9780451524935", 328, 1949)
 
     tous = catalogue + [reedition]
+    
     print(f"Livres ajoutés au catalogue : {len(tous)}")
 
     distincts = set(tous)
