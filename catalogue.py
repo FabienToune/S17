@@ -13,7 +13,7 @@ Fichier distribué aux étudiants - à compléter.
 
 Programmation Orientée Objet - EICPN 2025-2026.
 """
-
+from livre_s17 import Livre
 from collections import defaultdict  # noqa: F401 (utile selon votre choix)
 
 
@@ -30,7 +30,7 @@ def trier_par_titre(livres):
     Returns:
         list: Une nouvelle liste triée (l'originale reste intacte).
     """
-    raise NotImplementedError("À compléter (voir énoncé TP, exercice 2).")
+    return sorted(livres, key=lambda livre: livre.titre)
 
 
 def trier_par_auteur_puis_titre(livres):
@@ -42,7 +42,7 @@ def trier_par_auteur_puis_titre(livres):
     Returns:
         list: Une nouvelle liste triée.
     """
-    raise NotImplementedError("À compléter (voir énoncé TP, exercice 2).")
+    return sorted(livres, key=lambda livre: (livre.auteur, livre.titre))
 
 
 def trier_par_annee(livres, recents_dabord=False):
@@ -55,7 +55,7 @@ def trier_par_annee(livres, recents_dabord=False):
     Returns:
         list: Une nouvelle liste triée.
     """
-    raise NotImplementedError("À compléter (voir énoncé TP, exercice 2).")
+    return sorted(livres, key=lambda livre: livre.annee, reverse= recents_dabord)
 
 
 def trier_par_auteur_puis_annee_recente(livres):
@@ -67,7 +67,7 @@ def trier_par_auteur_puis_annee_recente(livres):
     Returns:
         list: Une nouvelle liste triée.
     """
-    raise NotImplementedError("À compléter (voir énoncé TP, exercice 3).")
+    return sorted(livres, key=lambda livre: (livre.auteur, -livre.annee))
 
 
 # ──────────────────────────────────────────────────────────────────────
@@ -84,7 +84,11 @@ def rechercher_par_auteur(livres, auteur):
     Returns:
         list: Les Livre correspondants (liste éventuellement vide).
     """
-    raise NotImplementedError("À compléter (voir énoncé TP, exercice 4).")
+    ma_liste= []
+    for livre in livres :
+        if livre.auteur == auteur :
+            ma_liste.append(livre)
+    return ma_liste
 
 
 def rechercher_par_isbn(livres, isbn):
@@ -97,7 +101,10 @@ def rechercher_par_isbn(livres, isbn):
     Returns:
         Livre: Le livre correspondant, ou None s'il est absent.
     """
-    raise NotImplementedError("À compléter (voir énoncé TP, exercice 4).")
+    for livre in livres :
+        if livre.isbn == isbn :
+            return livre
+    return None
 
 
 # ──────────────────────────────────────────────────────────────────────
@@ -113,7 +120,9 @@ def compter_distincts(livres):
     Returns:
         int: Nombre de livres distincts.
     """
-    raise NotImplementedError("À compléter (voir énoncé TP, exercice 5).")
+    new_livres = set(livres)
+    return len(new_livres)
+
 
 
 def dedoublonner(livres):
@@ -125,8 +134,7 @@ def dedoublonner(livres):
     Returns:
         list: Liste sans doublon, ordre de première apparition préservé.
     """
-    raise NotImplementedError("À compléter (voir énoncé TP, exercice 5).")
-
+    return list(dict.fromkeys(livres))
 
 # ──────────────────────────────────────────────────────────────────────
 # 4. Dictionnaires
@@ -141,7 +149,10 @@ def indexer_par_isbn(livres):
     Returns:
         dict: Dictionnaire {isbn (str): livre (Livre)}.
     """
-    raise NotImplementedError("À compléter (voir énoncé TP, exercice 6).")
+    dict_isbn = {}
+    for livre in livres :
+        dict_isbn[livre.isbn] = livre
+    return dict_isbn
 
 
 def regrouper_par_auteur(livres):
@@ -153,9 +164,50 @@ def regrouper_par_auteur(livres):
     Returns:
         dict: Dictionnaire {auteur (str): [Livre, ...]}.
     """
-    raise NotImplementedError("À compléter (voir énoncé TP, exercice 6).")
+    dict_auteur ={}
+    for livre in livres :
+       liste_livre_auteur= dict_auteur.setdefault(livre.auteur, [])
+       liste_livre_auteur.append(livre)
+    return dict_auteur
 
 
 if __name__ == "__main__":
-    print("Squelette non implémenté : complétez les fonctions, "
-          "puis lancez la suite de tests.")
+    CATALOGUE = [
+        Livre("1984", "Orwell", "9780451524935", 328, 1949),
+        Livre("Le Meilleur des mondes", "huxley", "9780060850524", 311, 1932),
+        Livre("La Ferme des animaux", "Orwell", "9782070375165", 150, 1945),
+        Livre("Fahrenheit 451", "bradbury", "9781451673319", 256, 1953),
+    ]  #j'ai du cree un CATALOGUE en fonction des simulation dans l'atelier(c'est pas trop exacte dans les donnees mais ca fonctionne bien)
+
+    DOUBLON = Livre("1984 (réédition)", "Orwell", "9780451524935", 328, 1949)
+    AVEC_DOUBLON = CATALOGUE + [DOUBLON]
+
+    resultat_titres = [l.titre for l in trier_par_titre(CATALOGUE)]
+    print(resultat_titres)
+ 
+    resultat_auteur_puis_titre = [(l.auteur, l.titre) for l in trier_par_auteur_puis_titre(CATALOGUE)]
+    print(resultat_auteur_puis_titre)
+
+    resultat_annee = [l.annee for l in trier_par_annee(CATALOGUE)]
+    print(resultat_annee)
+
+    resultat_annee = [l.annee for l in trier_par_annee(CATALOGUE, recents_dabord=True)]
+    print(resultat_annee)
+
+    resultat_auteur_puis_annee = [(l.auteur, l.annee) for l in trier_par_auteur_puis_annee_recente(CATALOGUE)]
+    print(resultat_auteur_puis_annee)
+
+    print("nombre de livre avec pour auteur 'Orwell' : ", len(rechercher_par_auteur(CATALOGUE,"Orwell")))
+    print("livre avec pour auteur 'inconu' : ", rechercher_par_auteur(CATALOGUE,"inconnu"))
+
+    print("livre avec pour isbn '9780451524935' : ", (rechercher_par_isbn(CATALOGUE,"9780451524935").titre))
+    print("livre avec pour isbn '0000000000000' : ", rechercher_par_isbn(CATALOGUE,"0000000000000"))
+
+    print("nombre de livre distincts : ", compter_distincts(AVEC_DOUBLON))
+    print("nombre de livre non double : ", len(dedoublonner(AVEC_DOUBLON)))
+    print("'",dedoublonner(AVEC_DOUBLON)[0].titre,"'")
+
+    print("titre correspondant a l'isbn '9780060850524' : ",indexer_par_isbn(CATALOGUE)["9780060850524"].titre)
+    g = regrouper_par_auteur(CATALOGUE)
+    print("nombre de livre pour 'Orwell ': ",len(g["Orwell"]))
+    print("titre pour Orwell : ",[l.titre for l in g["Orwell"]])
