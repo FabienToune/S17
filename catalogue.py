@@ -23,14 +23,18 @@ from collections import defaultdict  # noqa: F401 (utile selon votre choix)
 
 def trier_par_titre(livres):
     """Trie une liste de Livre par titre croissant.
-
     Args:
         livres (list): Liste de Livre à trier.
 
     Returns:
         list: Une nouvelle liste triée (l'originale reste intacte).
     """
-    raise NotImplementedError("À compléter (voir énoncé TP, exercice 2).")
+    def trier_par_titre(livres):
+        
+        def obtenir_titre(livre):
+         return livre.titre
+
+        return sorted(livres, key=obtenir_titre)
 
 
 def trier_par_auteur_puis_titre(livres):
@@ -42,7 +46,8 @@ def trier_par_auteur_puis_titre(livres):
     Returns:
         list: Une nouvelle liste triée.
     """
-    raise NotImplementedError("À compléter (voir énoncé TP, exercice 2).")
+    return sorted(livres, key=lambda livre: (livre.auteur, livre.titre))
+    
 
 
 def trier_par_annee(livres, recents_dabord=False):
@@ -55,7 +60,9 @@ def trier_par_annee(livres, recents_dabord=False):
     Returns:
         list: Une nouvelle liste triée.
     """
-    raise NotImplementedError("À compléter (voir énoncé TP, exercice 2).")
+    return sorted(livres,
+                  key=lambda livre: livre.annee,
+                  reverse=recents_dabord)
 
 
 def trier_par_auteur_puis_annee_recente(livres):
@@ -67,7 +74,10 @@ def trier_par_auteur_puis_annee_recente(livres):
     Returns:
         list: Une nouvelle liste triée.
     """
-    raise NotImplementedError("À compléter (voir énoncé TP, exercice 3).")
+    return sorted(
+        livres,
+        key=lambda livre: (livre.auteur, -livre.annee)
+    )
 
 
 # ──────────────────────────────────────────────────────────────────────
@@ -84,7 +94,8 @@ def rechercher_par_auteur(livres, auteur):
     Returns:
         list: Les Livre correspondants (liste éventuellement vide).
     """
-    raise NotImplementedError("À compléter (voir énoncé TP, exercice 4).")
+    return list(filter(lambda livre: livre.auteur == auteur, livres))
+   
 
 
 def rechercher_par_isbn(livres, isbn):
@@ -97,8 +108,14 @@ def rechercher_par_isbn(livres, isbn):
     Returns:
         Livre: Le livre correspondant, ou None s'il est absent.
     """
-    raise NotImplementedError("À compléter (voir énoncé TP, exercice 4).")
-
+    for element in livres:
+       
+        if element.isbn == isbn:
+            return element 
+            
+    
+    return None
+            
 
 # ──────────────────────────────────────────────────────────────────────
 # 3. Ensembles
@@ -113,8 +130,8 @@ def compter_distincts(livres):
     Returns:
         int: Nombre de livres distincts.
     """
-    raise NotImplementedError("À compléter (voir énoncé TP, exercice 5).")
-
+    uniques = set((l.isbn, l.titre) for l in livres)
+    return len(uniques)
 
 def dedoublonner(livres):
     """Supprime les doublons en conservant l'ordre de première apparition.
@@ -125,7 +142,18 @@ def dedoublonner(livres):
     Returns:
         list: Liste sans doublon, ordre de première apparition préservé.
     """
-    raise NotImplementedError("À compléter (voir énoncé TP, exercice 5).")
+    liste_sans_doublon = []
+    cles_vues = set() 
+    
+    for livre in livres:
+        # On crée une clé unique combinant l'ISBN et le titre
+        cle_unique = (livre.isbn, livre.titre)
+        
+        if cle_unique not in cles_vues:
+            cles_vues.add(cle_unique)
+            liste_sans_doublon.append(livre)
+            
+    return liste_sans_doublon
 
 
 # ──────────────────────────────────────────────────────────────────────
@@ -141,8 +169,7 @@ def indexer_par_isbn(livres):
     Returns:
         dict: Dictionnaire {isbn (str): livre (Livre)}.
     """
-    raise NotImplementedError("À compléter (voir énoncé TP, exercice 6).")
-
+    return {livre.isbn: livre for livre in livres}
 
 def regrouper_par_auteur(livres):
     """Regroupe les livres par auteur.
@@ -153,7 +180,11 @@ def regrouper_par_auteur(livres):
     Returns:
         dict: Dictionnaire {auteur (str): [Livre, ...]}.
     """
-    raise NotImplementedError("À compléter (voir énoncé TP, exercice 6).")
+    dictionnaire_groupes = {}
+    
+    for livre in livres:
+        
+        dictionnaire_groupes.setdefault(livre.auteur, []).append(livre)
 
 
 if __name__ == "__main__":
